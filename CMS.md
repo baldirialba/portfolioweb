@@ -11,3 +11,4 @@ Cada trabajo tiene:
 
 Al guardar en Keystatic, el contenido se sincroniza con GitHub y Vercel vuelve a generar la web automáticamente.
 
+CMS actualizado para Vercel.
