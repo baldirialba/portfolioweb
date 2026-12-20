@@ -1,0 +1,42 @@
+title: No Estaba Previsto Tour - Yasita
+cover: /no-estava-previsto/portada.jpg
+intro: Para No Estaba Previsto Tour, de Yasita, se desarrolló una propuesta visual que acompaña el proyecto desde el anuncio de las fechas hasta su puesta en escena.
+description: El proyecto incluye el diseño del cartel de la gira, la dirección creativa de la parte fotográfica y la dirección de arte y diseño de los visuales para los shows, definiendo una línea gráfica conectada con la identidad de Yasita y el carácter del tour.
+closing: Una propuesta que reúne cartelería, fotografía y visuales en directo para construir una identidad visual coherente a lo largo de toda la gira.
+credits: |-
+  Créditos:
+  Dirección creativa: Baldiri Albà & @yaasiitaa
+  Fotografía: @nooelc
+  Asistencia de fotografía: @valcalde_
+  Diseño gráfico: Baldiri Albà
+  Diseño de visuales: Baldiri Albà
+gallery:
+  - kind: image
+    image: /no-estava-previsto/foto-1.jpg
+    alt: Fotografía del proyecto
+    layout: half
+  - kind: image
+    image: /no-estava-previsto/foto-4.jpg
+    alt: Fotografía del proyecto
+    layout: half
+  - kind: image
+    image: /no-estava-previsto/foto-3.jpg
+    alt: Fotografía del proyecto
+    layout: half
+  - kind: image
+    image: /no-estava-previsto/foto-2.jpg
+    alt: Fotografía del proyecto
+    layout: half
+  - kind: video
+    video: /no-estava-previsto/videos/video-1.mp4
+    layout: half
+  - kind: video
+    video: /no-estava-previsto/videos/video-3.mp4
+    layout: half
+  - kind: video
+    video: /no-estava-previsto/videos/video-2.mp4
+    layout: half
+  - kind: video
+    video: /no-estava-previsto/videos/video-4.mp4
+    layout: half
+
