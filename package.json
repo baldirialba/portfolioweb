@@ -1,0 +1,17 @@
+{
+  "name": "baldiri-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "node scripts/build-site.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@keystatic/astro": "latest",
+    "@keystatic/core": "latest",
+    "astro": "latest",
+    "yaml": "latest"
+  }
+}
+
