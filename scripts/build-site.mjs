@@ -4,7 +4,7 @@ import { parse } from 'yaml';
 
 const root = process.cwd();
 const template = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const file = path.join(root, 'content/projects/no-estaba-previsto/index.yaml');
+const file = path.join(root, 'src/content/projects/no-estaba-previsto/index.yaml');
 const project = parse(fs.readFileSync(file, 'utf8'));
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
