@@ -14,7 +14,7 @@ export default config({
     projects: collection({
       label: 'Trabajos',
       slugField: 'title',
-      path: 'content/projects/*/',
+      path: 'src/content/projects/*/',
       schema: {
         title: fields.slug({ name: { label: 'Título del trabajo' } }),
         cover: fields.image({
