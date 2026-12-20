@@ -8,10 +8,13 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@astrojs/markdoc": "latest",
+    "@astrojs/react": "latest",
     "@keystatic/astro": "latest",
     "@keystatic/core": "latest",
     "astro": "latest",
+    "react": "latest",
+    "react-dom": "latest",
     "yaml": "latest"
   }
 }
-
