@@ -10,6 +10,7 @@
   "dependencies": {
     "@astrojs/markdoc": "latest",
     "@astrojs/react": "latest",
+    "@astrojs/vercel": "latest",
     "@keystatic/astro": "latest",
     "@keystatic/core": "latest",
     "astro": "latest",
