@@ -15,46 +15,54 @@ credits: |-
   Diseño de visuales: Baldiri Albà
 gallery:
   - media:
-      kind: image
-      image: /no-estava-previsto/foto-1.jpg
-      alt: Fotografía del proyecto
+      discriminant: image
+      value:
+        image: /no-estava-previsto/foto-1.jpg
+        alt: Fotografía del proyecto
     layout: half
   - media:
-      kind: image
-      image: /no-estava-previsto/foto-4.jpg
-      alt: Fotografía del proyecto
+      discriminant: image
+      value:
+        image: /no-estava-previsto/foto-4.jpg
+        alt: Fotografía del proyecto
     layout: half
   - media:
-      kind: image
-      image: /no-estava-previsto/foto-3.jpg
-      alt: Fotografía del proyecto
+      discriminant: image
+      value:
+        image: /no-estava-previsto/foto-3.jpg
+        alt: Fotografía del proyecto
     layout: half
   - media:
-      kind: image
-      image: /no-estava-previsto/foto-2.jpg
-      alt: Fotografía del proyecto
+      discriminant: image
+      value:
+        image: /no-estava-previsto/foto-2.jpg
+        alt: Fotografía del proyecto
     layout: half
   - media:
-      kind: video
-      video: /no-estava-previsto/videos/video-1.mp4
-      poster: /no-estava-previsto/foto-1.jpg
-      alt: Vídeo del proyecto
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-1.mp4
+        poster: /no-estava-previsto/foto-1.jpg
+        alt: Vídeo del proyecto
     layout: half
   - media:
-      kind: video
-      video: /no-estava-previsto/videos/video-3.mp4
-      poster: /no-estava-previsto/foto-4.jpg
-      alt: Vídeo del proyecto
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-3.mp4
+        poster: /no-estava-previsto/foto-4.jpg
+        alt: Vídeo del proyecto
     layout: half
   - media:
-      kind: video
-      video: /no-estava-previsto/videos/video-2.mp4
-      poster: /no-estava-previsto/foto-3.jpg
-      alt: Vídeo del proyecto
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-2.mp4
+        poster: /no-estava-previsto/foto-3.jpg
+        alt: Vídeo del proyecto
     layout: half
   - media:
-      kind: video
-      video: /no-estava-previsto/videos/video-4.mp4
-      poster: /no-estava-previsto/foto-2.jpg
-      alt: Vídeo del proyecto
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-4.mp4
+        poster: /no-estava-previsto/foto-2.jpg
+        alt: Vídeo del proyecto
     layout: half
