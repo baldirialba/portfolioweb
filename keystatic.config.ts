@@ -58,7 +58,12 @@ export default config({
           label: 'Descripción del proyecto',
           description: 'Un único bloque de escritura para todo el texto del caso.',
         }),
-        credits: fields.text({ label: 'Créditos', multiline: true }),
+        credits: fields.text({
+          label: 'Créditos (opcional)',
+          description: 'Puedes dejar este campo vacío si el trabajo no necesita créditos.',
+          multiline: true,
+          defaultValue: '',
+        }),
         gallery: fields.array(
           fields.object({
             media: mediaFields,
