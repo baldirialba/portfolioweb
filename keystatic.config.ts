@@ -79,7 +79,7 @@ export default config({
           {
             label: 'Contenido visual del trabajo',
             description: 'Añade imágenes o vídeos. Cada elemento muestra su archivo y, en vídeos, una previsualización opcional.',
-            itemLabel: (props) => props.fields?.media?.kind?.value === 'video' ? 'Vídeo MP4' : 'Imagen JPG/PNG',
+            itemLabel: (props) => props.fields?.media?.discriminant?.value === 'video' ? 'Vídeo MP4' : 'Imagen JPG/PNG',
           },
         ),
       },
