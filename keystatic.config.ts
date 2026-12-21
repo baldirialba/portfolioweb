@@ -5,6 +5,37 @@ const assetOptions = {
   publicPath: '/no-estava-previsto/uploads/',
 };
 
+const mediaFields = fields.conditional(
+  fields.select({
+    label: 'Tipo de contenido',
+    options: [
+      { label: 'Imagen JPG/PNG', value: 'image' },
+      { label: 'Vídeo MP4', value: 'video' },
+    ],
+    defaultValue: 'image',
+  }),
+  {
+    image: fields.object({
+      image: fields.image({ label: 'Imagen JPG/PNG', ...assetOptions, validation: { isRequired: true } }),
+      alt: fields.text({ label: 'Texto alternativo', defaultValue: 'Imagen del proyecto' }),
+    }),
+    video: fields.object({
+      video: fields.file({
+        label: 'Vídeo MP4',
+        description: 'Sube el MP4. Se guarda directamente en el repositorio.',
+        ...assetOptions,
+        validation: { isRequired: true },
+      }),
+      poster: fields.image({
+        label: 'Previsualización / portada del vídeo',
+        description: 'Imagen que se muestra como referencia mientras editas el vídeo.',
+        ...assetOptions,
+      }),
+      alt: fields.text({ label: 'Texto alternativo', defaultValue: 'Vídeo del proyecto' }),
+    }),
+  },
+);
+
 export default config({
   storage: {
     kind: 'github',
@@ -23,27 +54,14 @@ export default config({
           ...assetOptions,
           validation: { isRequired: true },
         }),
-        intro: fields.text({ label: 'Introducción', multiline: true }),
-        description: fields.text({ label: 'Descripción', multiline: true }),
-        closing: fields.text({ label: 'Cierre', multiline: true }),
+        description: fields.markdoc.inline({
+          label: 'Descripción del proyecto',
+          description: 'Un único bloque de escritura para todo el texto del caso.',
+        }),
         credits: fields.text({ label: 'Créditos', multiline: true }),
         gallery: fields.array(
           fields.object({
-            kind: fields.select({
-              label: 'Tipo de contenido',
-              options: [
-                { label: 'Imagen JPG/PNG', value: 'image' },
-                { label: 'Vídeo MP4', value: 'video' },
-              ],
-              defaultValue: 'image',
-            }),
-            image: fields.image({ label: 'Imagen', ...assetOptions }),
-            video: fields.file({
-              label: 'Vídeo',
-              description: 'MP4 recomendado, H.264, hasta 1080p.',
-              ...assetOptions,
-            }),
-            alt: fields.text({ label: 'Texto alternativo', defaultValue: 'Imagen del proyecto' }),
+            media: mediaFields,
             layout: fields.select({
               label: 'Disposición',
               options: [
@@ -54,12 +72,12 @@ export default config({
             }),
           }),
           {
-            label: 'Galería del trabajo',
-            itemLabel: (props) => props.fields?.kind?.value === 'video' ? 'Vídeo' : 'Imagen',
+            label: 'Contenido visual del trabajo',
+            description: 'Añade imágenes o vídeos. Cada elemento muestra su archivo y, en vídeos, una previsualización opcional.',
+            itemLabel: (props) => props.fields?.media?.kind?.value === 'video' ? 'Vídeo MP4' : 'Imagen JPG/PNG',
           },
         ),
       },
     }),
   },
 });
-
