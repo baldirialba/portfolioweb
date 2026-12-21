@@ -28,7 +28,8 @@ const escape = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': 
 const description = project.description || [project.intro, project.closing].filter(Boolean).join('\\n\\n');
 const descriptionHtml = escape(description).split(/\\n{2,}/).map((paragraph) => `<p>${paragraph.replace(/\\n/g, '<br>')}</p>`).join('');
 const gallery = (project.gallery || []).map((item) => {
-  const media = item.media || item;
+  const mediaSource = item.media || item;
+  const media = mediaSource.discriminant ? { kind: mediaSource.discriminant, ...(mediaSource.value || {}) } : mediaSource;
   const className = item.layout === 'full' ? ' class="full"' : '';
   if (media.kind === 'video' && media.video?.endsWith('video-3.mp4')) return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} data-video-parts="/no-estava-previsto/videos/video-3.mp4.part01 /no-estava-previsto/videos/video-3.mp4.part02"></video>`;
   if (media.kind === 'video') return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} src="${escape(media.video)}"></video>`;
