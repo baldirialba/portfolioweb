@@ -48,7 +48,8 @@ const renderProject = ({ slug, data }) => {
   const description = data.description || [data.intro, data.closing].filter(Boolean).join('\n\n');
   const descriptionHtml = escape(description).split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replace(/\n/g, '<br>')}</p>`).join('');
   const credits = escape(data.credits || '').replace(/\n/g, '<br>');
-  return `<section id="project-${slug}" class="project-page"><a class="project-back" href="#works">← <span>Volver a trabajos</span></a><div class="project-head"><div><h1 class="project-title">${escape(data.title || slug)}</h1>${descriptionHtml}</div><div class="project-credit"><p>${credits}</p></div></div><div class="project-gallery">${renderGallery(data)}</div></section>`;
+  const creditBlock = credits ? `<div class="project-credit"><p>${credits}</p></div>` : '';
+  return `<section id="project-${slug}" class="project-page"><a class="project-back" href="#works">← <span>Volver a trabajos</span></a><div class="project-head${credits ? '' : ' no-credits'}"><div><h1 class="project-title">${escape(data.title || slug)}</h1>${descriptionHtml}</div>${creditBlock}</div><div class="project-gallery">${renderGallery(data)}</div></section>`;
 };
 
 const works = projects.map(({ slug, data }) => `<a class="item" href="#project-${slug}"><div class="thumb"><img src="${escape(data.cover || '')}" alt="${escape(data.title || slug)}"></div><span>${escape(data.title || slug)}</span></a>`).join('');
