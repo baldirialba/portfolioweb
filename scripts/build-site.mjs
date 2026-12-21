@@ -36,7 +36,7 @@ const renderGallery = (project) => (project.gallery || []).map((item) => {
   const media = normalizeMedia(item);
   const className = item.layout === 'full' ? ' class="full"' : '';
   const source = media.video || media.image || '';
-  const sourcePath = source.startsWith('/') || /^https?:\/\//.test(source) ? source : `/${source}`;
+  const sourcePath = source.startsWith('/') ? source : `/${source}`;
   if (media.kind === 'video' && sourcePath.endsWith('video-3.mp4')) {
     return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} data-video-parts="/no-estava-previsto/videos/video-3.mp4.part01 /no-estava-previsto/videos/video-3.mp4.part02"></video>`;
   }
@@ -47,8 +47,9 @@ const renderGallery = (project) => (project.gallery || []).map((item) => {
 const renderProject = ({ slug, data }) => {
   const description = data.description || [data.intro, data.closing].filter(Boolean).join('\n\n');
   const descriptionHtml = escape(description).split(/\n{2,}/).map((paragraph) => `<p>${paragraph.replace(/\n/g, '<br>')}</p>`).join('');
-  const credits = escape(data.credits || '').replace(/\n/g, '<br>');
-  const creditBlock = credits ? `<div class="project-credit"><p>${credits}</p></div>` : '';
+  const creditsText = String(data.credits || '').replace(/^Créditos:\s*/i, '').trim();
+  const credits = escape(creditsText).replace(/\n/g, '<br>');
+  const creditBlock = credits ? `<div class="project-credit"><h2>Créditos</h2><p>${credits}</p></div>` : '';
   return `<section id="project-${slug}" class="project-page"><a class="project-back" href="#works">← <span>Volver a trabajos</span></a><div class="project-head${credits ? '' : ' no-credits'}"><div><h1 class="project-title">${escape(data.title || slug)}</h1>${descriptionHtml}</div>${creditBlock}</div><div class="project-gallery">${renderGallery(data)}</div></section>`;
 };
 
