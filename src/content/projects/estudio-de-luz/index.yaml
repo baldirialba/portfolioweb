@@ -1,0 +1,30 @@
+title: Estudio de luz — caso simulado
+cover: 'https://images.unsplash.com/photo-1759803612750-67c635651a33?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000'
+description: |
+  Estudio de luz es un caso de estudio simulado para probar el flujo editorial del portfolio.
+
+  La propuesta explora cómo la luz, la sombra y la arquitectura pueden convertirse en un sistema visual para una identidad contemporánea.
+
+  El proyecto reúne una selección de imágenes, una dirección de arte sobria y una composición flexible entre piezas a ancho completo y módulos en dos columnas.
+credits: |-
+  Caso de estudio simulado
+  Imágenes: Unsplash
+gallery:
+  - media:
+      discriminant: image
+      value:
+        image: 'https://images.unsplash.com/photo-1759803612750-67c635651a33?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000'
+        alt: Arquitectura bañada por luz y sombra
+    layout: full
+  - media:
+      discriminant: image
+      value:
+        image: 'https://images.unsplash.com/photo-1768614627890-9cdd32f67b77?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000'
+        alt: Sombras geométricas sobre columnas
+    layout: half
+  - media:
+      discriminant: image
+      value:
+        image: 'https://images.unsplash.com/photo-1742278970770-aba01c5f96ed?auto=format&fit=crop&fm=jpg&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&ixlib=rb-4.1.0&q=60&w=3000'
+        alt: Arquitectura moderna en contraste
+    layout: half
