@@ -36,7 +36,7 @@ const renderGallery = (project) => (project.gallery || []).map((item) => {
   const media = normalizeMedia(item);
   const className = item.layout === 'full' ? ' class="full"' : '';
   const source = media.video || media.image || '';
-  const sourcePath = source.startsWith('/') ? source : `/${source}`;
+  const sourcePath = source.startsWith('/') || /^https?:\/\//.test(source) ? source : `/${source}`;
   if (media.kind === 'video' && sourcePath.endsWith('video-3.mp4')) {
     return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} data-video-parts="/no-estava-previsto/videos/video-3.mp4.part01 /no-estava-previsto/videos/video-3.mp4.part02"></video>`;
   }
