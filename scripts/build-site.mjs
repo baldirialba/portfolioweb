@@ -25,13 +25,16 @@ const fallback = {
 const project = fs.existsSync(file) ? parse(fs.readFileSync(file, 'utf8')) : fallback;
 
 const escape = (value = '') => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const description = project.description || [project.intro, project.closing].filter(Boolean).join('\\n\\n');
+const descriptionHtml = escape(description).split(/\\n{2,}/).map((paragraph) => `<p>${paragraph.replace(/\\n/g, '<br>')}</p>`).join('');
 const gallery = (project.gallery || []).map((item) => {
+  const media = item.media || item;
   const className = item.layout === 'full' ? ' class="full"' : '';
-  if (item.kind === 'video' && item.video?.endsWith('video-3.mp4')) return `<video${className} autoplay muted loop playsinline preload="metadata" data-video-parts="/no-estava-previsto/videos/video-3.mp4.part01 /no-estava-previsto/videos/video-3.mp4.part02"></video>`;
-  if (item.kind === 'video') return `<video${className} autoplay muted loop playsinline preload="metadata" src="${escape(item.video)}"></video>`;
-  return `<img${className} src="${escape(item.image)}" alt="${escape(item.alt || 'Imagen del proyecto')}">`;
+  if (media.kind === 'video' && media.video?.endsWith('video-3.mp4')) return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} data-video-parts="/no-estava-previsto/videos/video-3.mp4.part01 /no-estava-previsto/videos/video-3.mp4.part02"></video>`;
+  if (media.kind === 'video') return `<video${className} autoplay muted loop playsinline preload="metadata"${media.poster ? ` poster="${escape(media.poster)}"` : ''} src="${escape(media.video)}"></video>`;
+  return `<img${className} src="${escape(media.image)}" alt="${escape(media.alt || 'Imagen del proyecto')}">`;
 }).join('');
-const section = `<section id="project-01"><a class="project-back" href="#works">← <span>Volver a trabajos</span></a><div class="project-head"><div><h1 class="project-title">${escape(project.title)}</h1><p>${escape(project.intro)}</p><p>${escape(project.description)}</p><p>${escape(project.closing)}</p></div><div class="project-credit"><p>${escape(project.credits).replace(/\\n/g, '<br>')}</p></div></div><div class="project-gallery">${gallery}</div></section>`;
+const section = `<section id="project-01"><a class="project-back" href="#works">← <span>Volver a trabajos</span></a><div class="project-head"><div><h1 class="project-title">${escape(project.title)}</h1>${descriptionHtml}</div><div class="project-credit"><p>${escape(project.credits).replace(/\\\\n/g, '<br>')}</p></div></div><div class="project-gallery">${gallery}</div></section>`;
 const start = template.indexOf('<section id="project-01">');
 const end = template.indexOf('</section>', start) + '</section>'.length;
 const output = (start >= 0 && end > start ? template.slice(0, start) + section + template.slice(end) : template).replace('</body>', `<script>document.querySelectorAll('video[data-video-parts]').forEach(async video=>{const parts=await Promise.all(video.dataset.videoParts.split(' ').map(url=>fetch(url).then(r=>r.arrayBuffer())));video.src=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));});</script></body>`);
