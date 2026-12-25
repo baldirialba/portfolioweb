@@ -49,3 +49,31 @@ gallery:
           /no-estava-previsto/uploads/no-estaba-previsto-tour-yasita/gallery/3/media/value/image.jpg
         alt: Imagen del proyecto
     layout: half
+  - media:
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-1.mp4
+        poster: /no-estava-previsto/foto-1.jpg
+        alt: Vídeo del proyecto
+    layout: half
+  - media:
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-3.mp4
+        poster: /no-estava-previsto/foto-4.jpg
+        alt: Vídeo del proyecto
+    layout: half
+  - media:
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-2.mp4
+        poster: /no-estava-previsto/foto-3.jpg
+        alt: Vídeo del proyecto
+    layout: half
+  - media:
+      discriminant: video
+      value:
+        video: /no-estava-previsto/videos/video-4.mp4
+        poster: /no-estava-previsto/foto-2.jpg
+        alt: Vídeo del proyecto
+    layout: half
