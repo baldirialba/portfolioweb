@@ -4,15 +4,18 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/build-site.mjs && astro build",
-    "preview": "astro preview"
+    "build": "node scripts/patch-keystatic.mjs && node scripts/build-site.mjs && astro build",
+    "preview": "astro preview",
+    "predev": "node scripts/patch-keystatic.mjs",
+    "postinstall": "node scripts/patch-keystatic.mjs",
+    "test": "node --test scripts/github-large-save.test.mjs"
   },
   "dependencies": {
     "@astrojs/markdoc": "latest",
     "@astrojs/react": "latest",
     "@astrojs/vercel": "latest",
     "@keystatic/astro": "latest",
-    "@keystatic/core": "latest",
+    "@keystatic/core": "0.6.10",
     "astro": "latest",
     "react": "latest",
     "react-dom": "latest",

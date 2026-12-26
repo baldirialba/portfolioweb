@@ -22,7 +22,7 @@ const mediaFields = fields.conditional(
     video: fields.object({
       video: fields.file({
         label: 'Vídeo MP4',
-        description: 'Sube el MP4. Se guarda directamente en el repositorio.',
+        description: 'Sube un MP4 de hasta 100 MiB. Los vídeos se guardan por separado y después se publica el proyecto.',
         ...assetOptions,
         validation: { isRequired: true },
       }),
